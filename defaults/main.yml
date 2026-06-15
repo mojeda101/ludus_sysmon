@@ -1,0 +1,34 @@
+---
+# All variables are prefixed with ludus_sysmon_ to avoid conflicts with
+# other roles.
+
+# Sysinternals Sysmon download (always the latest version)
+ludus_sysmon_zip_url: "https://download.sysinternals.com/files/Sysmon.zip"
+
+# Executable: Sysmon64.exe (x64) or Sysmon.exe (x86).
+# Must match the service name below (-i names the service after the EXE).
+ludus_sysmon_exe: "Sysmon64.exe"
+ludus_sysmon_service_name: "Sysmon64"
+
+# Working / install directory on the target VM
+ludus_sysmon_install_path: "C:\\ludus\\sysmon"
+
+# Filename the config is written to on the VM (normalized regardless of source)
+ludus_sysmon_config_name: "sysmonconfig.xml"
+
+# Which baseline configuration to deploy:
+#   modular         - Olaf Hartong sysmon-modular, balanced (schema 4.90) [recommended]
+#   swiftonsecurity - SwiftOnSecurity sysmon-config (schema 4.50, frozen 2021)
+#   custom          - your own: set ludus_sysmon_config_url and/or ludus_sysmon_bundled_file
+ludus_sysmon_config_source: modular
+
+# true  = use the bundled file shipped in files/ (offline, reproducible)
+# false = download the config from the source URL at deploy time
+ludus_sysmon_use_bundled_config: true
+
+# Re-download the config on every run (only when use_bundled_config is false)
+ludus_sysmon_force_config_update: true
+
+# Overrides (mainly for source: custom). Leave empty to derive from the source.
+ludus_sysmon_config_url: ""      # download URL
+ludus_sysmon_bundled_file: ""    # filename present in files/

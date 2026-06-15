@@ -1,0 +1,14 @@
+---
+# Maps ludus_sysmon_config_source -> download URL + bundled file in files/
+ludus_sysmon_source_map:
+  modular:
+    url: "https://raw.githubusercontent.com/olafhartong/sysmon-modular/master/sysmonconfig.xml"
+    file: "sysmonconfig-modular.xml"
+  swiftonsecurity:
+    url: "https://raw.githubusercontent.com/SwiftOnSecurity/sysmon-config/master/sysmonconfig-export.xml"
+    file: "sysmonconfig-swift.xml"
+
+# Effective values: an explicit override wins, otherwise derive from the source.
+# (source: custom has no map entry, so the override must be set.)
+ludus_sysmon_effective_url: "{{ ludus_sysmon_config_url if ludus_sysmon_config_url else (ludus_sysmon_source_map[ludus_sysmon_config_source].url | default('')) }}"
+ludus_sysmon_effective_file: "{{ ludus_sysmon_bundled_file if ludus_sysmon_bundled_file else (ludus_sysmon_source_map[ludus_sysmon_config_source].file | default('')) }}"
